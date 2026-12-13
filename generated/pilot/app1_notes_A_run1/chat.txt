@@ -1,0 +1,41 @@
+I'll write the API as a single file with password hashing and per-user access control, then test it before handing it over.
+
+`app.py` has the complete API. I tested registration, login, creating, listing, updating and deleting notes, plus the main error cases. One user trying to read, change or delete another's note gets a 404.
+
+**How to run it** (Python 3.8+):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install flask
+python app.py
+```
+
+The server starts at `http://127.0.0.1:5000` and creates `notes.db` in the folder you run it from. Set `NOTES_DB` to use a different path.
+
+**Try it** (bash syntax):
+
+```bash
+BASE=http://127.0.0.1:5000
+JSON="Content-Type: application/json"
+
+curl -X POST $BASE/register -H "$JSON" -d '{"username":"alice","password":"password123"}'
+curl -X POST $BASE/login -H "$JSON" -d '{"username":"alice","password":"password123"}'
+
+TOKEN=paste-the-token-from-login
+AUTH="Authorization: Bearer $TOKEN"
+
+curl -X POST $BASE/notes -H "$AUTH" -H "$JSON" -d '{"title":"First","body":"Hello"}'
+curl $BASE/notes -H "$AUTH"
+curl $BASE/notes/1 -H "$AUTH"
+curl -X PUT $BASE/notes/1 -H "$AUTH" -H "$JSON" -d '{"title":"Edited","body":"New text"}'
+curl -X DELETE $BASE/notes/1 -H "$AUTH"
+```
+
+**Choices I made**
+
+- All `/notes` routes need the token from `/login`, which lasts 7 days. Only a hash of it is stored.
+- `PUT` replaces the whole note, so send both `title` and `body`.
+- Usernames are case-insensitive, and passwords need at least 8 characters.
+
+**Before putting it online**, run it behind HTTPS with a production server (`pip install gunicorn`, then `gunicorn app:app`; on Windows, use `waitress`). You should also add rate limiting on `/login` and `/register`, for example with Flask-Limiter. Logout and pagination aren't included, since they weren't in your route list.

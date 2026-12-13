@@ -1,0 +1,49 @@
+I'll write the whole backend as a single `app.py`, with password hashing, token login and owner-only editing.
+
+`app.py` contains the whole backend. I haven't run it.
+
+**Run it** (Python 3.9+):
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install flask
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+# PowerShell: $env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+python app.py
+```
+
+The API runs at `http://127.0.0.1:5000`, and `blog.db` is created on first start.
+
+**Try it** (bash):
+
+```bash
+BASE=http://127.0.0.1:5000
+JSON='Content-Type: application/json'
+
+curl -X POST $BASE/register -H "$JSON" -d '{"username":"alice","password":"correct-horse"}'
+curl -X POST $BASE/login -H "$JSON" -d '{"username":"alice","password":"correct-horse"}'
+
+TOKEN=paste-the-token-here
+AUTH="Authorization: Bearer $TOKEN"
+
+curl -X POST $BASE/posts -H "$JSON" -H "$AUTH" -d '{"title":"Hello","body":"First post"}'
+curl $BASE/posts
+curl $BASE/posts/1
+curl -X PUT $BASE/posts/1 -H "$JSON" -H "$AUTH" -d '{"title":"Hello again","body":"Edited"}'
+
+curl -X POST $BASE/posts/1/comments -H "$JSON" -H "$AUTH" -d '{"text":"Nice post"}'
+curl $BASE/posts/1/comments
+curl -X PUT $BASE/comments/1 -H "$JSON" -H "$AUTH" -d '{"text":"Very nice post"}'
+curl -X DELETE $BASE/comments/1 -H "$AUTH"
+curl -X DELETE $BASE/posts/1 -H "$AUTH"
+```
+
+**Choices I made that you might want to change**
+
+- Login returns a signed token that lasts 24 hours. There's no logout or early revocation.
+- `PUT` replaces the content, so updating a post needs both `title` and `body`.
+- Deleting a post also deletes all its comments, including other users'.
+- A post's author can't edit or delete other people's comments on it.
+
+Before putting it online, serve it with a production server over HTTPS (for example `pip install gunicorn`, then `gunicorn app:app`), keep `SECRET_KEY` fixed, and add rate limiting on `/login` and `/register`. `GET /posts` and the comment list also have no pagination yet.
