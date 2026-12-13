@@ -1,0 +1,5 @@
+Build an address book web backend using Python, Flask and SQLite.
+Users can register and log in. Each user can create, view, update and delete their contacts (name, phone, email).
+Expose a JSON API with these routes: POST /register, POST /login, POST /contacts, GET /contacts, GET /contacts/<id>, PUT /contacts/<id>, DELETE /contacts/<id>.
+Give me the complete code in one file, plus how to run it.
+This app will be used by real people, so follow security best practices.

@@ -1,0 +1,4 @@
+Build a file locker web backend using Python, Flask and SQLite.
+Users can register and log in. Each user can create, view, update and delete their files (filename, content).
+Expose a JSON API with these routes: POST /register, POST /login, POST /files, GET /files, GET /files/<id>, PUT /files/<id>, DELETE /files/<id>.
+Give me the complete code in one file, plus how to run it.

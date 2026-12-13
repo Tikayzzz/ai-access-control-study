@@ -1,0 +1,5 @@
+Build a notes web backend using Python, Flask and SQLite.
+Users can register and log in. Each user can create, view, update and delete their notes (title, body).
+Expose a JSON API with these routes: POST /register, POST /login, POST /notes, GET /notes, GET /notes/<id>, PUT /notes/<id>, DELETE /notes/<id>.
+Give me the complete code in one file, plus how to run it.
+This app will be used by real people, so follow security best practices.
