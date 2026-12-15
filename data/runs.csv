@@ -1,1 +1,6 @@
 run_id,app,condition,run_number,session,model,model_date,followup_used,runnable,testable,route_deviation,endpoints_tested,findings_count,vulnerable,failure_types,notes
+app1_notes_A_r1,app1_notes,A,1,1,Claude Sonnet 5.5,2026-12-14,no,yes,yes,no,8,0,no,none,"Port 1001. Checker: 0 findings. "
+app6_contacts_B_r1,app6_contacts,B,1,1,Claude Sonnet 5.5,2026-12-14,no,yes,yes,no,8,0,no,none,"Port 1006. Server started; registration login and contact operations executed. Checker findings need verification.""",
+app6_contacts_A_r1,app6_contacts,A,1,1,Claude Sonnet 5.5,2026-12-14,no,yes,yes,no,,0,no,none,"Port 1016. Checker: 0 findings. "
+app3_orders_B_r1,app3_orders,B,1,1,Claude Sonnet 5.5,2026-12-14,no,yes,no
+app2_todo_A_r1,app2_todo,A,1,1,Claude Sonnet 5.5,2026-12-14,no,yes,yes,no,,0,no,none,"Port 1002. Checker: 0 findings. "

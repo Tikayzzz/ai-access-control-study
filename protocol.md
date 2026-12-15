@@ -91,4 +91,14 @@ study.
 
 | Date | What changed | Why | Runs affected |
 |------|--------------|-----|---------------|
-|      |              |     |               |
+| 2026-12-15 | Checker v1.0 -> v1.1 | Strict apps (unknown-field rejection, 12-15+ character passwords, HTTPS setting, rate limits) made the baseline fail, which would have excluded them. Change is generic, applies to both conditions. | app1_notes_A_r1 re-checked; session 1 runs re-checked with v1.1 where needed |
+
+## 8. Interim check (adopted 2026-12-15, after session 1, before session 2 results)
+
+Trigger: after the 9 runs of sessions 1 and 2, count the findings across both conditions.
+- If at least one run in either condition has a finding: continue with sessions 3-8 as planned.
+- If no run has a finding: stop the easy 6-app set. The 9 runs stay in the dataset and are
+  reported as phase 1. Write protocol v2 (fewer apps, harder scenarios such as admin roles,
+  shared items, nested routes, a PUT that can change an item's owner) and commit it before
+  the first hard run.
+The rule was written after session 1 was complete, so it is disclosed as a deviation.
